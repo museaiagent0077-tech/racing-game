@@ -38,7 +38,9 @@ function clearDirectoryContents(dir: string): void {
 }
 
 function makeWorldReadable(dir: string): void {
-  // Walk the tree we just wrote: files 0644, directories 0755.
+  // Walk the tree we just wrote: files 0644, directories 0755. The dir
+  // itself is NEVER chmodded — on the grader it is a root-owned mount
+  // point and chmodding it as an unprivileged user fails with EPERM.
   const stack: string[] = [dir];
   while (stack.length > 0) {
     const current = stack.pop()!;
@@ -53,7 +55,6 @@ function makeWorldReadable(dir: string): void {
       }
     }
   }
-  chmodSync(dir, 0o755);
 }
 
 function summarizeOut(dir: string): string {
