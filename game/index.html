@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ember Coast Grand Prix — a top-down 2D racing game on the Sunset Coast Circuit. 3 laps, 6 cars, one lighthouse hairpin.">
+<title>Ember Coast Grand Prix — Sunset Coast Circuit</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; background: #0b1220;
+    overflow: hidden; font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas {
+    display: block; background: #2f7a3d; max-width: 100vw; max-height: 100vh;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+  }
+  #hint {
+    position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.55); font-size: 12px; letter-spacing: 0.04em;
+    pointer-events: none; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<noscript><p style="color:#fff;text-align:center;padding:2em">Ember Coast Grand Prix needs JavaScript to race.</p></noscript>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+</div>
+<div id="hint">WASD / Arrow keys to drive &middot; SPACE handbrake &middot; R reset &middot; P pause &middot; M sound</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
